@@ -1,0 +1,62 @@
+// router/route.js - all endpoints in one place
+const express = require('express');
+const router = express.Router();
+
+const wrap = require('../middleware/wrap');
+const auth = require('../middleware/auth');
+
+const authC = require('../controller/authController');
+const gunung = require('../controller/gunungController');
+const jalur = require('../controller/jalurController');
+const pendakian = require('../controller/pendakianController');
+const peserta = require('../controller/pesertaController');
+const perlengkapan = require('../controller/perlengkapanController');
+const statistik = require('../controller/statistikController');
+
+// ---------- Public ----------
+router.post('/register', wrap(authC.register));
+router.post('/login', wrap(authC.login));
+
+// ---------- Everything below needs a valid token ----------
+router.use(auth);
+
+// Gunung
+router.get('/gunung', wrap(gunung.getAll));
+router.get('/gunung/:id', wrap(gunung.getOne));
+router.post('/gunung', wrap(gunung.create));
+router.put('/gunung/:id', wrap(gunung.update));
+router.delete('/gunung/:id', wrap(gunung.remove));
+
+// Jalur
+router.get('/jalur', wrap(jalur.getAll));
+router.get('/jalur/:id', wrap(jalur.getOne));
+router.post('/jalur', wrap(jalur.create));
+router.put('/jalur/:id', wrap(jalur.update));
+router.delete('/jalur/:id', wrap(jalur.remove));
+
+// Pendakian (the /detail route must come before /:id)
+router.get('/pendakian', wrap(pendakian.getAll));
+router.get('/pendakian/:id/detail', wrap(pendakian.getDetail));
+router.get('/pendakian/:id', wrap(pendakian.getOne));
+router.post('/pendakian', wrap(pendakian.create));
+router.put('/pendakian/:id', wrap(pendakian.update));
+router.delete('/pendakian/:id', wrap(pendakian.remove));
+
+// Peserta
+router.get('/peserta', wrap(peserta.getAll));
+router.get('/peserta/:id', wrap(peserta.getOne));
+router.post('/peserta', wrap(peserta.create));
+router.put('/peserta/:id', wrap(peserta.update));
+router.delete('/peserta/:id', wrap(peserta.remove));
+
+// Perlengkapan
+router.get('/perlengkapan', wrap(perlengkapan.getAll));
+router.get('/perlengkapan/:id', wrap(perlengkapan.getOne));
+router.post('/perlengkapan', wrap(perlengkapan.create));
+router.put('/perlengkapan/:id', wrap(perlengkapan.update));
+router.delete('/perlengkapan/:id', wrap(perlengkapan.remove));
+
+// Statistik
+router.get('/statistik', wrap(statistik.get));
+
+module.exports = router;
