@@ -1,6 +1,7 @@
 // router/route.js - all endpoints in one place
 const express = require('express');
 const router = express.Router();
+const validasiGunung = require('../middleware/ValidasiGunung');
 
 const wrap = require('../middleware/wrap');
 const auth = require('../middleware/auth');
@@ -23,7 +24,7 @@ router.use(auth);
 // Gunung
 router.get('/gunung', wrap(gunung.getAll));
 router.get('/gunung/:id', wrap(gunung.getOne));
-router.post('/gunung', wrap(gunung.create));
+router.post('/gunung', validasiGunung, wrap(gunung.create));
 router.put('/gunung/:id', wrap(gunung.update));
 router.delete('/gunung/:id', wrap(gunung.remove));
 
