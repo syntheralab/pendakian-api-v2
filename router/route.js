@@ -5,6 +5,8 @@ const validasiGunung = require('../middleware/ValidasiGunung');
 
 const wrap = require('../middleware/wrap');
 const auth = require('../middleware/auth');
+const role = require('../middleware/role');
+const validasiBarang = require('../middleware/validasiBarang');
 
 const authC = require('../controller/authController');
 const gunung = require('../controller/gunungController');
@@ -24,16 +26,16 @@ router.use(auth);
 // Gunung
 router.get('/gunung', wrap(gunung.getAll));
 router.get('/gunung/:id', wrap(gunung.getOne));
-router.post('/gunung', validasiGunung, wrap(gunung.create));
-router.put('/gunung/:id', wrap(gunung.update));
-router.delete('/gunung/:id', wrap(gunung.remove));
+router.post('/gunung', role('admin'), validasiGunung, wrap(gunung.create));
+router.put('/gunung/:id', role('admin'), validasiGunung, wrap(gunung.update));
+router.delete('/gunung/:id', role('admin'), wrap(gunung.remove));
 
 // Jalur
 router.get('/jalur', wrap(jalur.getAll));
 router.get('/jalur/:id', wrap(jalur.getOne));
-router.post('/jalur', wrap(jalur.create));
-router.put('/jalur/:id', wrap(jalur.update));
-router.delete('/jalur/:id', wrap(jalur.remove));
+router.post('/jalur', role('admin'), wrap(jalur.create));
+router.put('/jalur/:id', role('admin'), wrap(jalur.update));
+router.delete('/jalur/:id', role('admin'), wrap(jalur.remove));
 
 // Pendakian (the /detail route must come before /:id)
 router.get('/pendakian', wrap(pendakian.getAll));
@@ -53,8 +55,8 @@ router.delete('/peserta/:id', wrap(peserta.remove));
 // Perlengkapan
 router.get('/perlengkapan', wrap(perlengkapan.getAll));
 router.get('/perlengkapan/:id', wrap(perlengkapan.getOne));
-router.post('/perlengkapan', wrap(perlengkapan.create));
-router.put('/perlengkapan/:id', wrap(perlengkapan.update));
+router.post('/perlengkapan', validasiBarang, wrap(perlengkapan.create));
+router.put('/perlengkapan/:id', validasiBarang, wrap(perlengkapan.update));
 router.delete('/perlengkapan/:id', wrap(perlengkapan.remove));
 
 // Statistik

@@ -28,6 +28,6 @@ exports.login = async (req, res) => {
   if (!user || !(await bcrypt.compare(password || '', user.password))) {
     return res.status(401).json({ error: 'Wrong email or password' });
   }
-  const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: '1d' });
-  res.json({ token });
+    const token = jwt.sign({ id: user.id, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '1d' });
+  res.json({ token, role: user.role });
 };

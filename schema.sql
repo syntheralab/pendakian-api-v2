@@ -2,11 +2,12 @@ CREATE DATABASE IF NOT EXISTS pendakian_db;
 USE pendakian_db;
 
 -- Registered users (password column stores a bcrypt hash, never plain text)
-CREATE TABLE user (
+  CREATE TABLE user (
   id INT AUTO_INCREMENT PRIMARY KEY,
   nama VARCHAR(100) NOT NULL,
   email VARCHAR(100) NOT NULL UNIQUE,
-  password VARCHAR(255) NOT NULL
+  password VARCHAR(255) NOT NULL,
+  role ENUM('admin','user') NOT NULL DEFAULT 'user'
 ) ENGINE=InnoDB;
 
 -- Master table for mountains (shared by all users)
@@ -47,6 +48,15 @@ CREATE TABLE peserta (
   id_pendakian INT NOT NULL,
   nama VARCHAR(100) NOT NULL,
   kontak VARCHAR(50),
+  FOREIGN KEY (id_pendakian) REFERENCES pendakian(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE perlengkapan (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  id_pendakian INT NOT NULL,
+  nama_barang VARCHAR(100) NOT NULL,
+  jumlah INT NOT NULL DEFAULT 1,
+  sudah_dibawa TINYINT(1) NOT NULL DEFAULT 0,
   FOREIGN KEY (id_pendakian) REFERENCES pendakian(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
